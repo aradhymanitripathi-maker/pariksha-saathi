@@ -1,136 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>परीक्षा साथी | UP Board Class 12</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap');
-:root{--navy:#102448;--blue:#2456a0;--saffron:#f59a32;--green:#198754;--bg:#f4f7fb;--ink:#182334;--muted:#65748a;--line:#e1e7ef;--white:#fff;--red:#c83d3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind',Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.nav{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:11px}.logo{background:var(--navy);color:white;border-radius:12px;padding:8px 12px;font-weight:700;font-size:19px}
-.brand b{display:block;font-size:20px;color:var(--navy);line-height:1.1}.brand small{color:var(--muted);letter-spacing:1px}
-nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:10px 15px;font:600 15px 'Hind';cursor:pointer}
-nav button{background:transparent;color:var(--ink)}nav button.active,nav button:hover{background:#eaf1fc;color:var(--blue)}
-.free{background:#e6f5ec;color:var(--green);padding:8px 13px;border-radius:30px;font-weight:700;white-space:nowrap}
-.hero{background:linear-gradient(115deg,#102448,#1c467e);color:#fff;padding:45px 20px}
-.hero-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:14px 0}.hero p{max-width:650px;color:#d9e4f4;font-size:17px}
-.tag{display:inline-block;background:#f59a32;color:#17243a;padding:6px 12px;border-radius:30px;font-weight:700;font-size:13px}
-.hero-box{background:#1b355c;border:1px solid #456083;border-radius:18px;padding:20px;min-width:260px}
-.stats{display:flex;gap:10px}.stat{background:#29466f;padding:13px;border-radius:12px;flex:1;text-align:center}.stat b{display:block;color:#ffb24f;font-size:23px}
-main{max-width:1180px;margin:26px auto;padding:0 20px}.section{margin:26px 0}.section h2{color:var(--navy);font-size:26px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px #152b4808}
-.subject-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#eaf1fc;color:var(--blue);font-size:23px;font-weight:700}
-.card h3{margin:12px 0 3px;color:var(--navy);font-size:20px}.card p{margin:0 0 13px;color:var(--muted);font-size:14px}
-.primary{background:var(--blue);color:white}.primary:hover{background:#173e7c}.secondary{background:#edf2f8;color:var(--navy)}.orange{background:var(--saffron);color:#17243a}.green{background:var(--green);color:white}
-.fulltest{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
-.hidden{display:none!important}
-.test-layout{display:grid;grid-template-columns:1fr 270px;gap:16px}
-.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip{background:#eaf1fc;color:var(--blue);padding:5px 10px;border-radius:20px;font-size:13px;font-weight:600}
-.question{font-size:21px;font-weight:600;color:var(--navy);margin:16px 0}
-.option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0;cursor:pointer;background:white}
-.option.selected{border-color:var(--blue);background:#eef4ff}.option input{accent-color:var(--blue);width:17px;height:17px}
-.test-side{background:var(--navy);color:white;border-radius:15px;padding:18px;height:max-content}
-.timer{font-size:27px;color:#ffb24f;font-weight:700;margin:0 0 12px}
-.qnumbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}.qnum{padding:8px 0;background:#29466f;color:white;border-radius:8px}.qnum.done{background:#198754}.qnum.current{background:#f59a32;color:#17243a}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
-.result-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.kpi{background:#f3f7fc;border-radius:13px;padding:15px}.kpi b{display:block;font-size:26px;color:var(--blue)}.kpi span{color:var(--muted);font-size:14px}
-.topic-row{margin:13px 0}.topic-head{display:flex;justify-content:space-between;gap:10px;font-weight:600}.bar{height:9px;background:#e6ebf2;border-radius:20px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:20px}
-.good{color:var(--green)}.weak{color:var(--red)}.advice{background:#eef5ff;border-left:4px solid var(--blue);padding:14px;border-radius:10px;margin-top:14px}
-.history-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-footer{background:var(--navy);color:#d9e4f4;text-align:center;padding:28px 15px;margin-top:45px}footer b{font-size:20px;color:white}
-.small{font-size:13px;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f4dfb4;padding:12px;border-radius:12px;color:#73501c;font-size:14px}
-@media(max-width:760px){.hero-inner{display:block}.hero-box{margin-top:22px}.test-layout{grid-template-columns:1fr}.nav{flex-wrap:wrap}.test-side{order:-1}.question{font-size:18px}}
-</style></head>
+:root{--navy:#142b50;--gold:#f4b544;--bg:#f4f7fb;--ink:#17243a;--muted:#68758a;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(18px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:22px;font-weight:800}.sub{font-size:12px;color:#d6e1f0}.wrap{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #152b5010}
+h1,h2,h3{margin:0 0 12px}p{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:6px 0 12px}
+button{border:0;background:var(--navy);color:white;padding:12px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#eaf0f8;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+.subject{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left;color:var(--ink);width:100%}.subject b{display:block;font-size:17px;margin-bottom:6px}
+.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}.msg{padding:10px;border-radius:10px;background:#fff7e6;color:#7a4d00;margin:10px 0}
+.qopt{display:block;text-align:left;width:100%;margin:8px 0;background:#f1f5f9;color:var(--ink);border:1px solid var(--line)}
+.qopt.selected{border:2px solid var(--navy);background:#eaf0f8}.pill{font-size:12px;background:#eaf0f8;padding:5px 9px;border-radius:99px;color:var(--navy)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}footer strong{display:block;color:var(--navy);font-size:16px;margin-top:5px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.card{padding:16px}}
+</style>
+</head>
 <body>
-<header><div class="nav">
- <div class="brand"><div class="logo">UP</div><div><b>परीक्षा साथी</b><small>UP BOARD • CLASS 12</small></div></div>
- <nav><button class="active" data-view="home">होम</button><button data-view="subjects">मॉक टेस्ट</button><button data-view="history">मेरे रिजल्ट</button></nav>
- <span class="free">100% मुफ़्त</span>
-</div></header>
-<section class="hero"><div class="hero-inner">
- <div><span class="tag">UP BOARD 2027 • हिंदी माध्यम</span><h1>कक्षा 12 की तैयारी,<br>अब होगी और भी दमदार!</h1>
- <p>सभी मुख्य विषयों के मॉक टेस्ट दें, अपना स्कोर देखें और जानें कि कौन-से टॉपिक मजबूत हैं और किन पर अधिक अभ्यास चाहिए।</p>
- <button class="orange" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">मॉक टेस्ट शुरू करें →</button></div>
- <div class="hero-box"><b>आपकी तैयारी का डैशबोर्ड</b><div class="stats" style="margin-top:14px">
- <div class="stat"><b>05</b><small>विषय</small></div><div class="stat"><b>₹0</b><small>फीस</small></div><div class="stat"><b>24×7</b><small>अभ्यास</small></div></div><p class="small" style="color:#d9e4f4;margin-bottom:0">✓ हिंदी प्रश्न • ✓ तुरंत रिजल्ट • ✓ टॉपिक एनालिसिस</p></div>
-</div></section>
-<main>
-<section id="homeView" class="section">
- <div class="notice">यह शुरुआती संस्करण है। अभी हर विषय में नमूना प्रश्न दिए गए हैं। असली बोर्ड-स्तर की पूरी प्रश्न बैंक जोड़ने के लिए विषय विशेषज्ञों द्वारा सत्यापित प्रश्न अपलोड किए जाने चाहिए।</div>
- <div class="section" id="subjects"><h2>अपना विषय चुनें</h2><p class="sub">अध्यायवार अभ्यास और पूरे सिलेबस का मॉक टेस्ट</p><div class="grid" id="subjectGrid"></div></div>
- <div class="panel fulltest"><div><h2 style="margin:0;color:var(--navy)">पूरा सिलेबस मॉक टेस्ट</h2><p class="sub" style="margin:4px 0 0">सभी उपलब्ध प्रश्न एक साथ हल करें।</p></div><button class="primary" onclick="startTest('all')">पूर्ण मॉक टेस्ट →</button></div>
- <div class="section"><h2>रिजल्ट में क्या मिलेगा?</h2><div class="grid">
- <div class="card"><div class="subject-icon">📊</div><h3>स्कोर एनालिसिस</h3><p>कुल अंक, सही-गलत उत्तर और समय।</p></div>
- <div class="card"><div class="subject-icon">🎯</div><h3>मजबूत टॉपिक्स</h3><p>जिन अध्यायों में प्रदर्शन अच्छा है उनकी पहचान।</p></div>
- <div class="card"><div class="subject-icon">📚</div><h3>कमजोर टॉपिक्स</h3><p>जिन पर दोबारा पढ़ने और अभ्यास की जरूरत है।</p></div>
- <div class="card"><div class="subject-icon">💡</div><h3>सुधार की सलाह</h3><p>अगले अभ्यास के लिए स्पष्ट सुझाव।</p></div></div></div>
+<header><div><div class="brand">📘 परीक्षा साथी</div><div class="sub">UP BOARD CLASS 12 · अभ्यास करो, आगे बढ़ो</div></div><div id="headUser" class="small" style="color:#fff"></div></header>
+<main class="wrap">
+<section id="auth" class="card">
+<h1>अपना अकाउंट</h1><p>एक बार अकाउंट बनाइए। बाद में लॉगआउट के बाद भी उसी नाम और पासवर्ड से वापस आ सकते हैं।</p>
+<div class="msg">अकाउंट सेवा चालू करने के लिए Firebase प्रोजेक्ट की कॉन्फ़िगरेशन जोड़ना बाकी है। नीचे दिए README के निर्देश पूरे होने पर ऑनलाइन लॉगिन, हिस्ट्री और रैंकिंग काम करेंगे।</div>
+<div class="grid">
+<div><h3>नया अकाउंट बनाएँ</h3><label>अपना नाम</label><input id="regName" maxlength="40" placeholder="जैसे: Rahul Kumar"><label>नया पासवर्ड (कम-से-कम 6 अक्षर)</label><input id="regPass" type="password" placeholder="पासवर्ड"><button id="register">अकाउंट बनाएँ</button></div>
+<div><h3>पहले से अकाउंट है?</h3><label>अपना नाम / User ID</label><input id="loginName" placeholder="अपना नाम या User ID"><label>पासवर्ड</label><input id="loginPass" type="password" placeholder="पासवर्ड"><button id="login">लॉगिन करें</button></div>
+</div><p id="authMsg" class="small"></p>
 </section>
-<section id="testView" class="section hidden"><div class="panel">
- <div class="qmeta"><span class="chip" id="testSubject">विषय</span><span class="chip" id="testProgress">प्रश्न 1</span><span class="chip" id="testTopic">टॉपिक</span></div>
- <div class="test-layout"><div><div class="question" id="questionText"></div><div id="options"></div>
- <div class="actions"><button class="secondary" onclick="prevQuestion()">← पिछला</button><button class="primary" onclick="nextQuestion()">अगला प्रश्न →</button></div></div>
- <aside class="test-side"><div>शेष समय</div><div class="timer" id="timer">10:00</div><b>प्रश्न सूची</b><div class="qnumbers" id="qNumbers"></div><div class="small" style="color:#d9e4f4">हरे: उत्तर दिया • नारंगी: वर्तमान</div><button class="green" style="width:100%;margin-top:18px" onclick="submitTest()">टेस्ट जमा करें</button></aside></div>
- </div></section>
-<section id="resultView" class="section hidden"><div class="panel">
- <span class="tag">टेस्ट पूरा हुआ</span><h2 style="margin:12px 0">आपका रिजल्ट</h2><div class="result-top" id="resultKpis"></div>
- <div class="section"><h2>टॉपिक-वाइज प्रदर्शन</h2><p class="sub">प्रत्येक टॉपिक में सही उत्तरों का प्रतिशत</p><div id="topicAnalysis"></div></div>
- <div class="advice" id="advice"></div>
- <div class="actions"><button class="secondary" onclick="goHome()">होम पर जाएँ</button><button class="primary" onclick="startTest(lastSubject)">फिर से टेस्ट दें</button></div>
- </div></section>
-<section id="historyView" class="section hidden"><div class="panel"><h2>मेरे रिजल्ट</h2><p class="sub">इस डिवाइस पर सेव किए गए आपके पिछले टेस्ट।</p><div id="historyList"></div><button class="secondary" onclick="clearHistory()">इतिहास मिटाएँ</button></div></section>
-</main><footer><b>परीक्षा साथी</b><div>हिंदी माध्यम के विद्यार्थियों के लिए — मुफ्त अभ्यास, बेहतर तैयारी।</div><div class="small" style="color:#aebed2;margin-top:8px">यह एक मुफ्त फ्रंट-एंड डेमो है। कोई भुगतान या सब्सक्रिप्शन नहीं।</div></footer>
-<script>
-const BANK={
-"भौतिक विज्ञान":[
-{q:"विद्युत आवेश का SI मात्रक क्या है?",o:["कूलॉम","एम्पियर","वोल्ट","ओम"],a:0,t:"विद्युत आवेश एवं क्षेत्र"},
-{q:"कूलॉम के नियम में बल दूरी के किस अनुपात में होता है?",o:["r के समानुपाती","r² के समानुपाती","1/r² के समानुपाती","1/r के समानुपाती"],a:2,t:"विद्युत आवेश एवं क्षेत्र"},
-{q:"विद्युत क्षेत्र की तीव्रता का SI मात्रक है?",o:["न्यूटन/कूलॉम","कूलॉम/न्यूटन","जूल/कूलॉम","ओम"],a:0,t:"विद्युत आवेश एवं क्षेत्र"},
-{q:"ओम का नियम किस संबंध को व्यक्त करता है?",o:["V=IR","P=VI²","R=VI","I=VR"],a:0,t:"धारा विद्युत"},
-{q:"लेंस की क्षमता का SI मात्रक क्या है?",o:["मीटर","डायोप्टर","जूल","वाट"],a:1,t:"किरण प्रकाशिकी"}],
-"रसायन विज्ञान":[
-{q:"समन्वय यौगिक में केंद्रीय धातु आयन से जुड़ने वाला आयन/अणु कहलाता है?",o:["लिगैंड","मिश्रधातु","उत्प्रेरक","समावयवी"],a:0,t:"उपसहसंयोजक यौगिक"},
-{q:"KMnO₄ में Mn की ऑक्सीकरण अवस्था क्या है?",o:["+2","+4","+6","+7"],a:3,t:"d एवं f ब्लॉक तत्व"},
-{q:"CH₃CH₂OH का IUPAC नाम है?",o:["मेथेनॉल","एथेनॉल","प्रोपेनॉल","एथेनल"],a:1,t:"ऐल्कोहॉल, फिनॉल एवं ईथर"},
-{q:"प्रथम कोटि अभिक्रिया के वेग स्थिरांक की इकाई है?",o:["mol L⁻¹ s⁻¹","s⁻¹","L mol⁻¹ s⁻¹","mol² L⁻²"],a:1,t:"रासायनिक बलगतिकी"},
-{q:"[Co(NH₃)₆]Cl₃ में समन्वय संख्या कितनी है?",o:["3","4","6","9"],a:2,t:"उपसहसंयोजक यौगिक"}],
-"गणित":[
-{q:"d(x²)/dx का मान है?",o:["x","2x","x²","2"],a:1,t:"अवकलन"},
-{q:"sin x का अवकलज है?",o:["cos x","−cos x","tan x","−sin x"],a:0,t:"अवकलन"},
-{q:"∫1 dx का मान है?",o:["0","x + C","1 + C","x² + C"],a:1,t:"समाकलन"},
-{q:"दो सदिशों का डॉट गुणनफल किस प्रकार की राशि है?",o:["सदिश","अदिश","मैट्रिक्स","इनमें से कोई नहीं"],a:1,t:"सदिश बीजगणित"},
-{q:"यदि A एक इकाई आव्यूह है, तो |A| का मान है?",o:["0","1","−1","2"],a:1,t:"आव्यूह एवं सारणिक"}],
-"हिन्दी":[
-{q:"'कमल' शब्द का पर्यायवाची कौन-सा है?",o:["पंकज","पवन","अनल","नीर"],a:0,t:"शब्द भंडार"},
-{q:"'जो कभी न मरे' के लिए एक शब्द है?",o:["अजर","अमर","अटल","अज्ञ"],a:1,t:"एक शब्द"},
-{q:"'आँखों का तारा' मुहावरे का अर्थ है?",o:["बहुत प्रिय","बहुत दूर","क्रोधित","आश्चर्यचकित"],a:0,t:"मुहावरे"},
-{q:"वीर रस का स्थायी भाव क्या है?",o:["शोक","रति","उत्साह","भय"],a:2,t:"रस"},
-{q:"'विद्यालय' में कौन-सी संधि है?",o:["गुण","वृद्धि","दीर्घ","यण"],a:2,t:"संधि"}],
-"अंग्रेज़ी":[
-{q:"Choose the correct plural of 'Child'.",o:["Childs","Children","Childes","Childrens"],a:1,t:"Grammar"},
-{q:"What is the past tense of 'Go'?",o:["Goed","Gone","Went","Going"],a:2,t:"Tenses"},
-{q:"Choose the synonym of 'Happy'.",o:["Sad","Joyful","Angry","Weak"],a:1,t:"Vocabulary"},
-{q:"Fill in: She ___ a student.",o:["am","are","is","be"],a:2,t:"Grammar"},
-{q:"Which is an article?",o:["Quickly","The","Run","Very"],a:1,t:"Grammar"}]
+<section id="app" class="hidden">
+<div class="card row"><div><h2 id="welcome">नमस्ते!</h2><p>अपना विषय चुनें और अभ्यास शुरू करें।</p></div><button class="secondary" id="logout">लॉगआउट</button></div>
+<div class="card"><div class="row"><h2>विषयवार अभ्यास</h2><span class="pill">6 विषय</span></div><div id="subjects" class="grid"></div></div>
+<div class="card"><div class="row"><h2>मेरी प्रगति</h2><span id="totalScore" class="pill">कुल अंक: 0</span></div><div id="history" class="small">अभी कोई टेस्ट नहीं दिया गया।</div></div>
+<div class="card"><h2>🏆 कुल अंकों की रैंकिंग</h2><p>रैंकिंग सभी विद्यार्थियों के कुल टेस्ट अंकों के आधार पर होगी। वास्तविक ऑनलाइन रैंकिंग Firebase डेटाबेस सेटअप के बाद सक्रिय होगी।</p><div id="leaderboard" class="small">रैंकिंग लोड करने के लिए ऑनलाइन डेटाबेस सेटअप आवश्यक है।</div></div>
+</section>
+<section id="test" class="card hidden"><div class="row"><h2 id="testTitle">टेस्ट</h2><span class="pill" id="progress"></span></div><h3 id="question"></h3><div id="options"></div><div class="row"><button class="secondary" id="prev">पिछला</button><button id="next">अगला</button><button id="finish" class="hidden">टेस्ट जमा करें</button></div></section>
+<section id="result" class="card hidden"><h2>टेस्ट परिणाम</h2><h1 id="score"></h1><p id="details"></p><button id="back">डैशबोर्ड पर जाएँ</button></section>
+</main>
+<footer>अध्ययन और अभ्यास के लिए एक सरल मंच<br>Made by<strong>ARADHY MANI TRIPATHI</strong></footer>
+<script type="module">
+/* Firebase project configuration README में दिए निर्देशों के बाद यहाँ भरें. */
+const firebaseConfig = { apiKey:"PASTE_API_KEY", authDomain:"PASTE_PROJECT.firebaseapp.com", projectId:"PASTE_PROJECT_ID", appId:"PASTE_APP_ID" };
+const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
+let auth=null,db=null,fb=null,current=null,answers=[],questions=[],idx=0,subjectNow="";
+const $=id=>document.getElementById(id);
+const subjects=["भौतिक विज्ञान","रसायन विज्ञान","गणित","हिंदी","अंग्रेज़ी","जीव विज्ञान"];
+const bank={
+"भौतिक विज्ञान":[["विद्युत आवेश का SI मात्रक क्या है?",["वोल्ट","कूलॉम","एम्पियर","ओम"],1,"विद्युत आवेश"],["ओम का नियम क्या है?",["V=IR","P=VI","F=ma","E=mc²"],0,"विद्युत धारा"],["प्रकाश की चाल निर्वात में लगभग कितनी है?",["3×10⁶","3×10⁸","3×10⁵","3×10⁷ m/s"],1,"प्रकाशिकी"]],
+"रसायन विज्ञान":[["p-ब्लॉक के तत्व आवर्त सारणी के किन समूहों में होते हैं?",["1–2","3–12","13–18","केवल 18"],2,"p-ब्लॉक"],["KMnO₄ में Mn की ऑक्सीकरण अवस्था क्या है?",["+2","+4","+6","+7"],3,"रेडॉक्स"],["लिगैंड क्या होता है?",["इलेक्ट्रॉन युग्म दाता आयन/अणु","केवल धातु","न्यूट्रॉन","अम्ल"],0,"उपसहसंयोजन"]],
+"गणित":[["d(x²)/dx का मान क्या है?",["x","2x","x²","2"],1,"अवकलन"],["sin x का अवकलज क्या है?",["cos x","−cos x","tan x","−sin x"],0,"अवकलन"],["∫1 dx का मान क्या है?",["0","x+C","1+C","x²+C"],1,"समाकलन"]],
+"हिंदी":[["'कमल' का एक पर्यायवाची है—",["पंकज","पवन","अनल","अंबर"],0,"पर्यायवाची"],["संज्ञा किसे कहते हैं?",["काम बताने वाला शब्द","नाम बताने वाला शब्द","गुण बताने वाला शब्द","जोड़ने वाला शब्द"],1,"व्याकरण"]],
+"अंग्रेज़ी":[["Choose the correct plural of 'child'.",["childs","childes","children","childrens"],2,"Grammar"],["Choose the correct article: ___ apple.",["a","an","the only","no article"],1,"Articles"]],
+"जीव विज्ञान":[["कोशिका का पावरहाउस किसे कहते हैं?",["राइबोसोम","माइटोकॉन्ड्रिया","नाभिक","गॉल्जी बॉडी"],1,"कोशिका"],["DNA का पूरा नाम क्या है?",["Deoxyribonucleic acid","Ribonucleic acid","Amino acid","Adenine"],0,"आनुवंशिकी"]]
 };
-const subjects=[["भौतिक विज्ञान","Physics","ϟ","अवधारणाएँ, सूत्र और संख्यात्मक प्रश्न"],["रसायन विज्ञान","Chemistry","⚗","कार्बनिक, अकार्बनिक और भौतिक रसायन"],["गणित","Mathematics","∑","सूत्र, उदाहरण और बोर्ड-स्तर प्रश्न"],["हिन्दी","Hindi","अ","गद्य, पद्य, व्याकरण और लेखन"],["अंग्रेज़ी","English","A","Reading, writing, grammar और literature"]];
-let questions=[],answers=[],index=0,seconds=600,tick=null,lastSubject="भौतिक विज्ञान",startedAt=0;
-function renderSubjects(){document.getElementById('subjectGrid').innerHTML=subjects.map(s=>`<article class="card"><div class="subject-icon">${s[2]}</div><h3>${s[0]}</h3><p>${s[3]}</p><button class="primary" onclick="startTest('${s[0]}')">टेस्ट चुनें →</button></article>`).join('')}
-function show(id){['homeView','testView','resultView','historyView'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===(id==='homeView'?'home':id==='historyView'?'history':'subjects')));window.scrollTo({top:0,behavior:'smooth'})}
-function goHome(){if(tick)clearInterval(tick);show('homeView')}
-function startTest(subject){lastSubject=subject;questions=subject==='all'?Object.entries(BANK).flatMap(([s,qs])=>qs.map(q=>({...q,subject:s}))):BANK[subject].map(q=>({...q,subject}));answers=Array(questions.length).fill(null);index=0;seconds=Math.max(600,questions.length*60);startedAt=Date.now();document.getElementById('testSubject').textContent=subject==='all'?'पूर्ण मॉक टेस्ट':subject;show('testView');renderQuestion();if(tick)clearInterval(tick);tick=setInterval(()=>{seconds--;document.getElementById('timer').textContent=formatTime(seconds);if(seconds<=0)submitTest()},1000)}
-function formatTime(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
-function renderQuestion(){let q=questions[index];document.getElementById('testProgress').textContent=`प्रश्न ${index+1} / ${questions.length}`;document.getElementById('testTopic').textContent=q.t;document.getElementById('questionText').textContent=q.q;document.getElementById('options').innerHTML=q.o.map((o,i)=>`<label class="option ${answers[index]===i?'selected':''}"><input type="radio" name="answer" ${answers[index]===i?'checked':''} onchange="choose(${i})"><b>${'ABCD'[i]}.</b> ${o}</label>`).join('');document.getElementById('qNumbers').innerHTML=questions.map((_,i)=>`<button class="qnum ${answers[i]!==null?'done':''} ${i===index?'current':''}" onclick="jump(${i})">${i+1}</button>`).join('');document.getElementById('timer').textContent=formatTime(seconds)}
-function choose(i){answers[index]=i;renderQuestion()}function jump(i){index=i;renderQuestion()}function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}else submitTest()}function prevQuestion(){if(index>0){index--;renderQuestion()}}
-function submitTest(){if(tick)clearInterval(tick);const correct=questions.filter((q,i)=>answers[i]===q.a).length;const elapsed=Math.round((Date.now()-startedAt)/1000);const grouped={};questions.forEach((q,i)=>{if(!grouped[q.t])grouped[q.t]={total:0,correct:0};grouped[q.t].total++;if(answers[i]===q.a)grouped[q.t].correct++});const score=Math.round(correct/questions.length*100);const result={date:new Date().toLocaleString('hi-IN'),subject:lastSubject,correct,total:questions.length,score,elapsed,topics:grouped};let hist=JSON.parse(localStorage.getItem('parikshaResults')||'[]');hist.unshift(result);localStorage.setItem('parikshaResults',JSON.stringify(hist.slice(0,30)));renderResult(result);show('resultView')}
-function renderResult(r){document.getElementById('resultKpis').innerHTML=[[r.score+'%','कुल स्कोर'],[r.correct+'/'+r.total,'सही उत्तर'],[(r.total-r.correct)+'','गलत / छूटे प्रश्न'],[formatTime(r.elapsed),'लगा हुआ समय']].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');let entries=Object.entries(r.topics);document.getElementById('topicAnalysis').innerHTML=entries.map(([name,v])=>{let p=Math.round(v.correct/v.total*100),cls=p>=70?'good':'weak',color=p>=70?'#198754':'#d18a24';return `<div class="topic-row"><div class="topic-head"><span>${name}</span><span class="${cls}">${p}% · ${p>=70?'मजबूत':'अधिक अभ्यास'}</span></div><div class="bar"><i style="width:${p}%;background:${color}"></i></div><div class="small">${v.correct} सही / ${v.total} प्रश्न</div></div>`}).join('');let weak=entries.filter(([n,v])=>v.correct/v.total<.7).map(x=>x[0]);document.getElementById('advice').innerHTML=`<b>आपके लिए अगला कदम</b><p>${weak.length?`इन टॉपिक्स को दोहराएँ: <b>${weak.join(', ')}</b>। पहले कॉन्सेप्ट और सूत्र पढ़ें, फिर इसी टॉपिक का अभ्यास टेस्ट दें।`:'बहुत अच्छा! सभी टॉपिक्स में आपका प्रदर्शन 70% या उससे अधिक है। अब कठिन प्रश्नों और समय-प्रबंधन का अभ्यास करें।'}</p><span class="small">नोट: मजबूत/कमजोर का संकेत इस छोटे नमूना टेस्ट के प्रदर्शन पर आधारित है।</span>`}
-function renderHistory(){let h=JSON.parse(localStorage.getItem('parikshaResults')||'[]');document.getElementById('historyList').innerHTML=h.length?h.map(r=>`<div class="history-item"><div><b>${r.subject==='all'?'पूर्ण मॉक टेस्ट':r.subject}</b><div class="small">${r.date}</div></div><div><b>${r.score}%</b><div class="small">${r.correct}/${r.total} सही</div></div></div>`).join(''):'<p class="sub">अभी कोई टेस्ट रिजल्ट सेव नहीं है। पहला मॉक टेस्ट दें।</p>'}
-function clearHistory(){if(confirm('क्या आप अपने सभी सेव किए गए रिजल्ट मिटाना चाहते हैं?')){localStorage.removeItem('parikshaResults');renderHistory()}}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='home')show('homeView');if(b.dataset.view==='subjects')document.getElementById('subjects').scrollIntoView({behavior:'smooth'});if(b.dataset.view==='history'){renderHistory();show('historyView')}}));
-renderSubjects();
-</script></body></html>
+function show(id){["auth","app","test","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function msg(t){$("authMsg").textContent=t}
+async function initFirebase(){
+ if(!configured)return;
+ const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+ const {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+ const {getFirestore,doc,setDoc,getDoc,collection,getDocs,query,orderBy,limit,increment,updateDoc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+ fb={createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,doc,setDoc,getDoc,collection,getDocs,query,orderBy,limit,increment,updateDoc};
+ const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+ fb.onAuthStateChanged(auth,async user=>{if(user){current=user;const snap=await fb.getDoc(fb.doc(db,"users",user.uid));const name=snap.exists()?snap.data().name:"विद्यार्थी";enter(name);loadLeaderboard()}else{current=null;show("auth")}});
+}
+function emailFor(name){return name.trim().toLowerCase().replace(/\s+/g,".")+"@pariksha-saathi.user"}
+$("register").onclick=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc(fb.doc(db,"users",c.user.uid),{name:n,totalScore:0,createdAt:Date.now()});msg("अकाउंट बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};
+$("login").onclick=async()=>{if(!configured)return msg("ऑनलाइन लॉगिन चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("loginName").value.trim(),p=$("loginPass").value;if(!n||!p)return msg("नाम और पासवर्ड लिखें।");try{await fb.signInWithEmailAndPassword(auth,emailFor(n),p)}catch(e){msg("लॉगिन नहीं हुआ। नाम और पासवर्ड जाँचें।")}};
+function enter(name){$("welcome").textContent="नमस्ते, "+name;$("headUser").textContent=name;show("app");$("subjects").innerHTML="";subjects.forEach(s=>{const b=document.createElement("button");b.className="subject";b.innerHTML="<b>"+s+"</b><span class='small'>अभ्यास टेस्ट शुरू करें</span>";b.onclick=()=>start(s);$("subjects").append(b)});loadHistory()}
+$("logout").onclick=()=>configured&&fb.signOut(auth);
+function start(s){subjectNow=s;questions=bank[s]||[];answers=Array(questions.length).fill(null);idx=0;$("testTitle").textContent=s+" अभ्यास";show("test");renderQ()}
+function renderQ(){const q=questions[idx];$("progress").textContent=(idx+1)+" / "+questions.length;$("question").textContent=(idx+1)+". "+q[0];$("options").innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="qopt"+(answers[idx]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>{answers[idx]=i;renderQ()};$("options").append(b)});$("prev").disabled=idx===0;$("next").classList.toggle("hidden",idx===questions.length-1);$("finish").classList.toggle("hidden",idx!==questions.length-1)}
+$("prev").onclick=()=>{idx--;renderQ()};$("next").onclick=()=>{idx++;renderQ()};
+$("finish").onclick=async()=>{let correct=0;questions.forEach((q,i)=>{if(answers[i]===q[2])correct++});const earned=correct*1;$("score").textContent=correct+" / "+questions.length;$("details").textContent="सही उत्तर: "+correct+" · गलत/छूटे: "+(questions.length-correct);if(configured&&current){const ref=fb.doc(db,"users",current.uid);await fb.updateDoc(ref,{totalScore:fb.increment(earned)});await fb.setDoc(fb.doc(db,"users",current.uid,"tests",String(Date.now())),{subject:subjectNow,correct,total:questions.length,earned,at:Date.now()});}else{const h=JSON.parse(localStorage.getItem("psHistory")||"[]");h.unshift({subject:subjectNow,correct,total:questions.length});localStorage.setItem("psHistory",JSON.stringify(h.slice(0,30)))}show("result");loadHistory();loadLeaderboard()};
+$("back").onclick=()=>{show("app");loadLeaderboard()};
+async function loadHistory(){if(configured&&current){const snap=await fb.getDoc(fb.doc(db,"users",current.uid));$("totalScore").textContent="कुल अंक: "+(snap.exists()?snap.data().totalScore||0:0);const tests=await fb.getDocs(fb.collection(db,"users",current.uid,"tests"));$("history").innerHTML=[...tests.docs].map(d=>d.data()).sort((a,b)=>b.at-a.at).slice(0,10).map(t=>t.subject+": "+t.correct+"/"+t.total).join("<br>")||"अभी कोई टेस्ट नहीं दिया गया।"}else{$("history").textContent="स्थानीय नमूना हिस्ट्री उपलब्ध है। ऑनलाइन अकाउंट सेटअप के बाद यह सभी डिवाइस पर محفوظ रहेगी。"}}
+async function loadLeaderboard(){if(!configured||!current)return;try{const q=fb.query(fb.collection(db,"users"),fb.orderBy("totalScore","desc"),fb.limit(20));const s=await fb.getDocs(q);$("leaderboard").innerHTML="<table><tr><th>रैंक</th><th>विद्यार्थी</th><th>कुल अंक</th></tr>"+s.docs.map((d,i)=>"<tr><td>"+(i+1)+"</td><td>"+d.data().name+"</td><td>"+(d.data().totalScore||0)+"</td></tr>").join("")+"</table>"}catch(e){$("leaderboard").textContent="रैंकिंग उपलब्ध नहीं। Firestore नियम जाँचें।"}}
+initFirebase();
+</script>
+</body></html>
