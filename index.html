@@ -56,6 +56,94 @@ const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("
 let auth=null,db=null,fb=null,current=null,answers=[],questions=[],idx=0,subjectNow="";
 const $=id=>document.getElementById(id);
 const subjects=["भौतिक विज्ञान","रसायन विज्ञान","गणित","हिंदी","अंग्रेज़ी","जीव विज्ञान"];
+ const chapters ={
+  "भौतिक विज्ञान": [
+    "वैद्युत आवेश तथा क्षेत्र",
+    "वैद्युत विभव तथा धारिता",
+    "विद्युत धारा",
+    "गतिमान आवेश और चुंबकत्व",
+    "चुंबकत्व एवं द्रव्य",
+    "वैद्युत चुंबकीय प्रेरण",
+    "प्रत्यावर्ती धारा",
+    "वैद्युत चुंबकीय तरंगें",
+    "किरण प्रकाशिकी एवं प्रकाशिक यंत्र",
+    "तरंग प्रकाशिकी",
+    "विकिरण तथा द्रव्य की द्वैत प्रकृति",
+    "परमाणु",
+    "नाभिक",
+    "अर्धचालक इलेक्ट्रॉनिकी"
+  ],
+  "रसायन विज्ञान": [
+    "विलयन",
+    "वैद्युत रसायन",
+    "रासायनिक बलगतिकी",
+    "d एवं f-ब्लॉक के तत्व",
+    "उपसहसंयोजन यौगिक",
+    "हैलोऐल्केन तथा हैलोऐरीन",
+    "ऐल्कोहॉल, फिनॉल एवं ईथर",
+    "ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल",
+    "ऐमीन",
+    "जैव अणु"
+  ],
+  "गणित": [
+    "संबंध तथा फलन",
+    "प्रतिलोम त्रिकोणमितीय फलन",
+    "आव्यूह",
+    "सारणिक",
+    "सातत्य तथा अवकलनीयता",
+    "अवकलजों के अनुप्रयोग",
+    "समाकलन",
+    "समाकलनों के अनुप्रयोग",
+    "अवकल समीकरण",
+    "सदिश बीजगणित",
+    "त्रिविमीय ज्यामिति",
+    "रैखिक प्रोग्रामन",
+    "प्रायिकता"
+  ],
+  "हिंदी": [
+    "गद्य खंड",
+    "काव्य खंड",
+    "खंडकाव्य",
+    "निबंध लेखन",
+    "पत्र लेखन",
+    "व्याकरण"
+  ],
+  "अंग्रेज़ी": [
+    "The Last Lesson",
+    "Lost Spring",
+    "Deep Water",
+    "The Rattrap",
+    "Indigo",
+    "Poets and Pancakes",
+    "The Interview",
+    "Going Places",
+    "Poetry",
+    "The Third Level",
+    "The Tiger King",
+    "Journey to the End of the Earth",
+    "The Enemy",
+    "On the Face of It",
+    "Memories of Childhood",
+    "Reading",
+    "Writing",
+    "Grammar"
+  ],
+  "जीव विज्ञान": [
+    "पुष्पी पादपों में लैंगिक जनन",
+    "मानव जनन",
+    "जनन स्वास्थ्य",
+    "वंशागति तथा विविधता के सिद्धांत",
+    "वंशागति के आणविक आधार",
+    "विकास",
+    "मानव स्वास्थ्य तथा रोग",
+    "मानव कल्याण में सूक्ष्मजीव",
+    "जैव प्रौद्योगिकी: सिद्धांत एवं प्रक्रम",
+    "जैव प्रौद्योगिकी एवं उसके अनुप्रयोग",
+    "जीव और समष्टियाँ",
+    "पारिस्थितिकी तंत्र",
+    "जैव विविधता एवं संरक्षण"
+  ]
+};
 const bank={
 "भौतिक विज्ञान":[["विद्युत आवेश का SI मात्रक क्या है?",["वोल्ट","कूलॉम","एम्पियर","ओम"],1,"विद्युत आवेश"],["ओम का नियम क्या है?",["V=IR","P=VI","F=ma","E=mc²"],0,"विद्युत धारा"],["प्रकाश की चाल निर्वात में लगभग कितनी है?",["3×10⁶","3×10⁸","3×10⁵","3×10⁷ m/s"],1,"प्रकाशिकी"]],
 "रसायन विज्ञान":[["p-ब्लॉक के तत्व आवर्त सारणी के किन समूहों में होते हैं?",["1–2","3–12","13–18","केवल 18"],2,"p-ब्लॉक"],["KMnO₄ में Mn की ऑक्सीकरण अवस्था क्या है?",["+2","+4","+6","+7"],3,"रेडॉक्स"],["लिगैंड क्या होता है?",["इलेक्ट्रॉन युग्म दाता आयन/अणु","केवल धातु","न्यूट्रॉन","अम्ल"],0,"उपसहसंयोजन"]],
@@ -78,7 +166,48 @@ async function initFirebase(){
 function emailFor(name){return name.trim().toLowerCase().replace(/\s+/g,".")+"@pariksha-saathi.user"}
 $("register").onclick=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc(fb.doc(db,"users",c.user.uid),{name:n,totalScore:0,createdAt:Date.now()});msg("अकाउंट बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};
 $("login").onclick=async()=>{if(!configured)return msg("ऑनलाइन लॉगिन चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("loginName").value.trim(),p=$("loginPass").value;if(!n||!p)return msg("नाम और पासवर्ड लिखें।");try{await fb.signInWithEmailAndPassword(auth,emailFor(n),p)}catch(e){msg("लॉगिन नहीं हुआ। नाम और पासवर्ड जाँचें।")}};
-function enter(name){$("welcome").textContent="नमस्ते, "+name;$("headUser").textContent=name;show("app");$("subjects").innerHTML="";subjects.forEach(s=>{const b=document.createElement("button");b.className="subject";b.innerHTML="<b>"+s+"</b><span class='small'>अभ्यास टेस्ट शुरू करें</span>";b.onclick=()=>start(s);$("subjects").append(b)});loadHistory()}
+function enter(name){
+  $("welcome").textContent="नमस्ते, "+name;
+  $("headUser").textContent=name;
+  show("app");
+  showSubjects();
+  loadHistory();
+}
+
+function showSubjects(){
+  $("subjects").innerHTML="";
+  subjects.forEach(s=>{
+    const b=document.createElement("button");
+    b.className="subject";
+    b.innerHTML="<b>"+s+"</b><span class='small'>अध्याय चुनें</span>";
+    b.onclick=()=>showChapters(s);
+    $("subjects").append(b);
+  });
+}
+
+function showChapters(s){
+  $("subjects").innerHTML="";
+  const heading=document.createElement("h3");
+  heading.textContent=s+" — अध्याय चुनें";
+  $("subjects").append(heading);
+
+  const back=document.createElement("button");
+  back.textContent="← सभी विषय";
+  back.className="secondary";
+  back.onclick=showSubjects;
+  $("subjects").append(back);
+
+  (chapters[s]||[]).forEach(ch=>{
+    const b=document.createElement("button");
+    b.className="subject";
+    b.textContent=ch;
+    b.onclick=()=>{
+      $("testTitle").textContent=s+" — "+ch;
+      alert("इस अध्याय के प्रश्न अगले चरण में जोड़े जाएंगे।");
+    };
+    $("subjects").append(b);
+  });
+ }}
 $("logout").onclick=()=>configured&&fb.signOut(auth);
 function start(s){subjectNow=s;questions=bank[s]||[];answers=Array(questions.length).fill(null);idx=0;$("testTitle").textContent=s+" अभ्यास";show("test");renderQ()}
 function renderQ(){const q=questions[idx];$("progress").textContent=(idx+1)+" / "+questions.length;$("question").textContent=(idx+1)+". "+q[0];$("options").innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="qopt"+(answers[idx]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>{answers[idx]=i;renderQ()};$("options").append(b)});$("prev").disabled=idx===0;$("next").classList.toggle("hidden",idx===questions.length-1);$("finish").classList.toggle("hidden",idx!==questions.length-1)}
