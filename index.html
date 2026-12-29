@@ -27,8 +27,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 <header><div><div class="brand">📘 परीक्षा साथी</div><div class="sub">UP BOARD CLASS 12 · अभ्यास करो, आगे बढ़ो</div></div><div id="headUser" class="small" style="color:#fff"></div></header>
 <main class="wrap">
 <section id="auth" class="card">
-<h1>अपना अकाउंट</h1><p>एक बार अकाउंट बनाइए। बाद में लॉगआउट के बाद भी उसी नाम और पासवर्ड से वापस आ सकते हैं।</p>
-<div class="msg">अकाउंट सेवा चालू करने के लिए Firebase प्रोजेक्ट की कॉन्फ़िगरेशन जोड़ना बाकी है। नीचे दिए README के निर्देश पूरे होने पर ऑनलाइन लॉगिन, हिस्ट्री और रैंकिंग काम करेंगे।</div>
+<h1>अपना अकाउंट</h1><p>एक बार अकाउंट बनाइए। बाद में लॉगआउट के बाद भी उसी नाम और पासवर्ड से वापस आ सकते हैं।</p
+<div class="msg hidden" id="firebaseNotice">Firebase अकाउंट सेवा चालू है।</div>
 <div class="grid">
 <div><h3>नया अकाउंट बनाएँ</h3><label>अपना नाम</label><input id="regName" maxlength="40" placeholder="जैसे: Rahul Kumar"><label>नया पासवर्ड (कम-से-कम 6 अक्षर)</label><input id="regPass" type="password" placeholder="पासवर्ड"><button id="register">अकाउंट बनाएँ</button></div>
 <div><h3>पहले से अकाउंट है?</h3><label>अपना नाम / User ID</label><input id="loginName" placeholder="अपना नाम या User ID"><label>पासवर्ड</label><input id="loginPass" type="password" placeholder="पासवर्ड"><button id="login">लॉगिन करें</button></div>
@@ -207,7 +207,7 @@ function showChapters(s){
     };
     $("subjects").append(b);
   });
- }}
+ }
 $("logout").onclick=()=>configured&&fb.signOut(auth);
 function start(s){subjectNow=s;questions=bank[s]||[];answers=Array(questions.length).fill(null);idx=0;$("testTitle").textContent=s+" अभ्यास";show("test");renderQ()}
 function renderQ(){const q=questions[idx];$("progress").textContent=(idx+1)+" / "+questions.length;$("question").textContent=(idx+1)+". "+q[0];$("options").innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="qopt"+(answers[idx]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>{answers[idx]=i;renderQ()};$("options").append(b)});$("prev").disabled=idx===0;$("next").classList.toggle("hidden",idx===questions.length-1);$("finish").classList.toggle("hidden",idx!==questions.length-1)}
