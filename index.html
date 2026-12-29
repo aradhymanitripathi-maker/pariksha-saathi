@@ -35,10 +35,62 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 </div><p id="authMsg" class="small"></p>
 </section>
 <section id="app" class="hidden">
-<div class="card row"><div><h2 id="welcome">नमस्ते!</h2><p>अपना विषय चुनें और अभ्यास शुरू करें।</p></div><button class="secondary" id="logout">लॉगआउट</button></div>
-<div class="card"><div class="row"><h2>विषयवार अभ्यास</h2><span class="pill">6 विषय</span></div><div id="subjects" class="grid"></div></div>
-<div class="card"><div class="row"><h2>मेरी प्रगति</h2><span id="totalScore" class="pill">कुल अंक: 0</span></div><div id="history" class="small">अभी कोई टेस्ट नहीं दिया गया।</div></div>
-<div class="card"><h2>🏆 कुल अंकों की रैंकिंग</h2><p>रैंकिंग सभी विद्यार्थियों के कुल टेस्ट अंकों के आधार पर होगी। वास्तविक ऑनलाइन रैंकिंग Firebase डेटाबेस सेटअप के बाद सक्रिय होगी।</p><div id="leaderboard" class="small">रैंकिंग लोड करने के लिए ऑनलाइन डेटाबेस सेटअप आवश्यक है।</div></div>
+
+<div class="card row">
+  <div>
+    <h2 id="welcome">नमस्ते!</h2>
+    <p>परीक्षा साथी में आपका स्वागत है।</p>
+  </div>
+  <button class="secondary" id="logout">लॉगआउट</button>
+</div>
+
+<div id="homeMenu" class="card">
+  <h2>आप क्या करना चाहते हैं?</h2>
+  <div class="grid">
+    <button class="subject" id="normalModeBtn">
+      <b>📚 टेस्ट</b>
+      <span class="small">विषय और अध्याय चुनें</span>
+    </button>
+    <button class="subject" id="mockModeBtn">
+      <b>🏆 मॉक टेस्ट</b>
+      <span class="small">पूरा विषय चुनें</span>
+    </button>
+  </div>
+</div>
+ <div id="normalSubjects" class="card hidden">
+  <h2>टेस्ट के लिए विषय चुनें</h2>
+  <div id="normalSubjectList" class="grid"></div>
+  <button class="secondary" id="normalHomeBtn">← वापस</button>
+</div>
+<div class="card">
+  <h3>🏆 मॉक टेस्ट लीडरबोर्ड</h3>
+  <div id="leaderboard" class="small">रैंकिंग लोड हो रही है।</div>
+</div>
+
+<div id="profilePanel" class="card hidden">
+  <h2>👤 मेरी प्रोफाइल</h2>
+  <p id="profileName"></p>
+  <p id="profileTests">कुल टेस्ट: 0</p>
+  <p id="profileMocks">कुल मॉक टेस्ट: 0</p>
+  <p id="profileRank">लीडरबोर्ड रैंक: उपलब्ध नहीं</p>
+  <button class="secondary" id="profileCloseBtn">बंद करें</button>
+</div>
+
+<button id="profileBtn"
+  style="position:fixed;right:18px;bottom:18px;border-radius:50%;width:58px;height:58px;font-size:24px;z-index:10">
+  👤
+</button>
+<div id="chapterList" class="card hidden">
+  <h2 id="chapterHeading">अध्याय चुनें</h2>
+  <div id="chapterItems" class="grid"></div>
+  <button class="secondary" id="chapterBackBtn">← विषय</button>
+</div>
+
+<div id="mockSubjects" class="card hidden">
+  <h2>मॉक टेस्ट के लिए विषय चुनें</h2>
+  <div id="mockSubjectList" class="grid"></div>
+  <button class="secondary" id="mockHomeBtn">← वापस</button>
+</div>
 </section>
 <section id="test" class="card hidden"><div class="row"><h2 id="testTitle">टेस्ट</h2><span class="pill" id="progress"></span></div><h3 id="question"></h3><div id="options"></div><div class="row"><button class="secondary" id="prev">पिछला</button><button id="next">अगला</button><button id="finish" class="hidden">टेस्ट जमा करें</button></div></section>
 <section id="result" class="card hidden"><h2>टेस्ट परिणाम</h2><h1 id="score"></h1><p id="details"></p><button id="back">डैशबोर्ड पर जाएँ</button></section>
