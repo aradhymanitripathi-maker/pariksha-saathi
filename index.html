@@ -46,7 +46,12 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 <footer>अध्ययन और अभ्यास के लिए एक सरल मंच<br>Made by<strong>ARADHY MANI TRIPATHI</strong></footer>
 <script type="module">
 /* Firebase project configuration README में दिए निर्देशों के बाद यहाँ भरें. */
-const firebaseConfig = {apiKey:"PASTE_API_KEY", authDomain:"PASTE_PROJECT.firebaseapp.com", projectId:"PASTE_PROJECT_ID", appId:"PASTE_APP_ID"  };
+const firebaseConfig = {apiKey: "AIzaSyACYiihTU4oDT8lqSezToiiyzeKlcD-FtE",
+authDomain: "pariksha-sathi-1b771.firebaseapp.com",
+projectId: "pariksha-sathi-1b771",
+storageBucket: "pariksha-sathi-1b771.firebasestorage.app",
+messagingSenderId: "576001439346",
+appId: "1:576001439346:web:1676471ea277d3b1a034eb"};
 const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
 let auth=null,db=null,fb=null,current=null,answers=[],questions=[],idx=0,subjectNow="";
 const $=id=>document.getElementById(id);
