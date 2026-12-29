@@ -107,6 +107,7 @@ appId: "1:576001439346:web:1676471ea277d3b1a034eb"};
 const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
 let auth=null,db=null,fb=null,current=null,answers=[],questions=[],idx=0,subjectNow="";
 const $=id=>document.getElementById(id);
+let testMode="normal", selectedSubject="", selectedChapter="";
 const subjects=["भौतिक विज्ञान","रसायन विज्ञान","गणित","हिंदी","अंग्रेज़ी","जीव विज्ञान"];
  const chapters ={
   "भौतिक विज्ञान": [
@@ -216,58 +217,142 @@ async function initFirebase(){
  fb.onAuthStateChanged(auth,async user=>{if(user){current=user;const snap=await fb.getDoc(fb.doc(db,"users",user.uid));const name=snap.exists()?snap.data().name:"विद्यार्थी";enter(name);loadLeaderboard()}else{current=null;show("auth")}});
 }
 function emailFor(name){return name.trim().toLowerCase().replace(/\s+/g,".")+"@pariksha-saathi.user"}
-$("register").onclick=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc(fb.doc(db,"users",c.user.uid),{name:n,totalScore:0,createdAt:Date.now()});msg("अकाउंट बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};
+$("register").onclick=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc,{name:n,totalScore:0,mockScore:0,createdAt:Date.now()});msg("अकाउंट बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc(fb.doc(db,"usename:n,totalScore:0,mockScore:0,createdAt:Date.now()}("अकाउंट
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             { बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};
 $("login").onclick=async()=>{if(!configured)return msg("ऑनलाइन लॉगिन चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("loginName").value.trim(),p=$("loginPass").value;if(!n||!p)return msg("नाम और पासवर्ड लिखें।");try{await fb.signInWithEmailAndPassword(auth,emailFor(n),p)}catch(e){msg("लॉगिन नहीं हुआ। नाम और पासवर्ड जाँचें।")}};
 function enter(name){
   $("welcome").textContent="नमस्ते, "+name;
   $("headUser").textContent=name;
-  show("app");
-  showSubjects();
-  loadHistory();
+  goHome();
 }
-
-function showSubjects(){
-  $("subjects").innerHTML="";
+function hideMenus(){
+  ["homeMenu","normalSubjects","chapterList","mockSubjects","profilePanel"].forEach(id=>{
+    $(id).classList.add("hidden");
+  });
+}
+function goHome(){
+  hideMenus();
+  $("homeMenu").classList.remove("hidden");
+  show("app");
+}
+function makeSubjectButtons(target,callback){
+  $(target).innerHTML="";
   subjects.forEach(s=>{
     const b=document.createElement("button");
     b.className="subject";
-    b.innerHTML="<b>"+s+"</b><span class='small'>अध्याय चुनें</span>";
-    b.onclick=()=>showChapters(s);
-    $("subjects").append(b);
+    b.textContent=s;
+    b.onclick=()=>callback(s);
+    $(target).append(b);
   });
 }
-
-function showChapters(s){
-  $("subjects").innerHTML="";
-  const heading=document.createElement("h3");
-  heading.textContent=s+" — अध्याय चुनें";
-  $("subjects").append(heading);
-
-  const back=document.createElement("button");
-  back.textContent="← सभी विषय";
-  back.className="secondary";
-  back.onclick=showSubjects;
-  $("subjects").append(back);
-
+$("normalModeBtn").onclick=()=>{
+  hideMenus();
+  $("normalSubjects").classList.remove("hidden");
+};
+makeSubjectButtons("normalSubjectList",s=>{
+  selectedSubject=s;
+  hideMenus();
+  $("chapterHeading").textContent=s+" — अध्याय चुनें";
+  $("chapterItems").innerHTML="";
   (chapters[s]||[]).forEach(ch=>{
     const b=document.createElement("button");
     b.className="subject";
     b.textContent=ch;
     b.onclick=()=>{
-      $("testTitle").textContent=s+" — "+ch;
-      alert("इस अध्याय के प्रश्न अगले चरण में जोड़े जाएंगे।");
+      selectedChapter=ch;
+      testMode="normal";
+      start(s,ch);
     };
-    $("subjects").append(b);
+    $("chapterItems").append(b);
   });
- }
+  $("chapterList").classList.remove("hidden");
+});
+$("mockModeBtn").onclick=()=>{
+  hideMenus();
+  $("mockSubjects").classList.remove("hidden");
+};
+makeSubjectButtons("mockSubjectList",s=>{
+  testMode="mock";
+  selectedChapter="";
+  start(s);
+});
+$("normalHomeBtn").onclick=goHome;
+$("mockHomeBtn").onclick=goHome;
+$("chapterBackBtn").onclick=()=>{
+  hideMenus();
+  $("normalSubjects").classList.remove("hidden");
+};
+$("profileBtn").onclick=()=>{
+  hideMenus();
+  $("profilePanel").classList.remove("hidden");
+  loadHistory();
+};
+$("profileCloseBtn").onclick=goHome;
 $("logout").onclick=()=>configured&&fb.signOut(auth);
-function start(s){subjectNow=s;questions=bank[s]||[];answers=Array(questions.length).fill(null);idx=0;$("testTitle").textContent=s+" अभ्यास";show("test");renderQ()}
+function start(s,ch=""){
+  subjectNow=s;
+  let all=bank[s]||[];
+  questions=ch?all.filter(q=>q[3]===ch||q[3].includes(ch)):all;
+  if(questions.length===0){
+    alert("इस अध्याय के प्रश्न जल्द जोड़े जाएंगे।");
+    goHome();
+    return;
+  }
+  answers=Array(questions.length).fill(null);
+  idx=0;
+  $("testTitle").textContent=s+(ch?" — "+ch:" — मॉक टेस्ट");
+  show("test");
+  renderQ();
+}
 function renderQ(){const q=questions[idx];$("progress").textContent=(idx+1)+" / "+questions.length;$("question").textContent=(idx+1)+". "+q[0];$("options").innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="qopt"+(answers[idx]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>{answers[idx]=i;renderQ()};$("options").append(b)});$("prev").disabled=idx===0;$("next").classList.toggle("hidden",idx===questions.length-1);$("finish").classList.toggle("hidden",idx!==questions.length-1)}
 $("prev").onclick=()=>{idx--;renderQ()};$("next").onclick=()=>{idx++;renderQ()};
-$("finish").onclick=async()=>{let correct=0;questions.forEach((q,i)=>{if(answers[i]===q[2])correct++});const earned=correct*1;$("score").textContent=correct+" / "+questions.length;$("details").textContent="सही उत्तर: "+correct+" · गलत/छूटे: "+(questions.length-correct);if(configured&&current){const ref=fb.doc(db,"users",current.uid);await fb.updateDoc(ref,{totalScore:fb.increment(earned)});await fb.setDoc(fb.doc(db,"users",current.uid,"tests",String(Date.now())),{subject:subjectNow,correct,total:questions.length,earned,at:Date.now()});}else{const h=JSON.parse(localStorage.getItem("psHistory")||"[]");h.unshift({subject:subjectNow,correct,total:questions.length});localStorage.setItem("psHistory",JSON.stringify(h.slice(0,30)))}show("result");loadHistory();loadLeaderboard()};
-$("back").onclick=()=>{show("app");loadLeaderboard()};
-async function loadHistory(){if(configured&&current){const snap=await fb.getDoc(fb.doc(db,"users",current.uid));$("totalScore").textContent="कुल अंक: "+(snap.exists()?snap.data().totalScore||0:0);const tests=await fb.getDocs(fb.collection(db,"users",current.uid,"tests"));$("history").innerHTML=[...tests.docs].map(d=>d.data()).sort((a,b)=>b.at-a.at).slice(0,10).map(t=>t.subject+": "+t.correct+"/"+t.total).join("<br>")||"अभी कोई टेस्ट नहीं दिया गया।"}else{$("history").textContent="स्थानीय नमूना हिस्ट्री उपलब्ध है। ऑनलाइन अकाउंट सेटअप के बाद यह सभी डिवाइस पर محفوظ रहेगी。"}}
-async function loadLeaderboard(){if(!configured||!current)return;try{const q=fb.query(fb.collection(db,"users"),fb.orderBy("totalScore","desc"),fb.limit(20));const s=await fb.getDocs(q);$("leaderboard").innerHTML="<table><tr><th>रैंक</th><th>विद्यार्थी</th><th>कुल अंक</th></tr>"+s.docs.map((d,i)=>"<tr><td>"+(i+1)+"</td><td>"+d.data().name+"</td><td>"+(d.data().totalScore||0)+"</td></tr>").join("")+"</table>"}catch(e){$("leaderboard").textContent="रैंकिंग उपलब्ध नहीं। Firestore नियम जाँचें।"}}
+$("finish").onclick=async()=>{let correct=0;questions.forEach((q,i)=>{if(answers[i]===q[2])correct++});const earned=correct*1;$("score").textContent=correct+" / "+questions.length;$("details").textContent="सही उत्तर: "+correct+" · गलत/छूटे: "+(questions.length-correct);if(configured&&current){const ref=fb.doc(db,"users",current.uid);
+ if(testMode==="mock"){
+  await fb.updateDoc(ref,{mockScore:fb.increment(earned)});
+}
+                                                                                                                                                                                                                                                                                                   await fb.setDoc(fb.doc(db,"users",current.uid,"tests",String(Date.now())),{subject:subjectNow,type:testMode,correct,total:questions.length,earned,at:Date.now()});}else{const h=JSON.parse(localStorage.getItem("psHistory")||"[]");h.unshift({subject:subjectNow,correct,total:questions.length});localStorage.setItem("psHistory",JSON.stringify(h.slice(0,30)))}show("result");loadHistory();loadLeaderboard()};
+$("back").onclick=()=>{goHome();loadLeaderboard()}
+async function loadHistory(){
+  $("profileName").textContent=current?.displayName||$("headUser").textContent;
+  if(configured&&current){
+    try{
+      const tests=await fb.getDocs(
+        fb.collection(db,"users",current.uid,"tests")
+      );
+      const rows=tests.docs.map(d=>d.data());
+      $("profileTests").textContent=rows.filter(t=>t.type==="normal").length;
+      $("profileMocks").textContent=rows.filter(t=>t.type==="mock").length;
+      $("profileRank").textContent="लीडरबोर्ड से पता चलेगा";
+    }catch(e){
+      $("profileTests").textContent="—";
+      $("profileMocks").textContent="—";
+      $("profileRank").textContent="अभी उपलब्ध नहीं";
+    }
+  }
+}
+async function loadLeaderboard(){
+  if(!configured||!current)return;
+  try{
+    const q=fb.query(
+      fb.collection(db,"users"),
+      fb.orderBy("mockScore","desc"),
+      fb.limit(20)
+    );
+    const snap=await fb.getDocs(q);
+    $("leaderboard").innerHTML=
+      "<h3>मॉक टेस्ट लीडरबोर्ड</h3>"+
+      (snap.docs.map((d,i)=>{
+        const u=d.data();
+        return "<p>"+(i+1)+". "+
+          (u.name||"विद्यार्थी")+" — "+
+          (u.mockScore||0)+" अंक</p>";
+      }).join("")||"अभी कोई स्कोर नहीं है।");
+  }catch(e){
+    $("leaderboard").textContent="लीडरबोर्ड अभी उपलब्ध नहीं है।";
+  }
+}
 initFirebase();
 </script>
 </body></html>
