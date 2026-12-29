@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 <footer>अध्ययन और अभ्यास के लिए एक सरल मंच<br>Made by<strong>ARADHY MANI TRIPATHI</strong></footer>
 <script type="module">
 /* Firebase project configuration README में दिए निर्देशों के बाद यहाँ भरें. */
-const firebaseConfig = { apiKey:"PASTE_API_KEY", authDomain:"PASTE_PROJECT.firebaseapp.com", projectId:"PASTE_PROJECT_ID", appId:"PASTE_APP_ID" };
+const firebaseConfig = {apiKey:"PASTE_API_KEY", authDomain:"PASTE_PROJECT.firebaseapp.com", projectId:"PASTE_PROJECT_ID", appId:"PASTE_APP_ID"  };
 const configured = !Object.values(firebaseConfig).some(v=>String(v).startsWith("PASTE_"));
 let auth=null,db=null,fb=null,current=null,answers=[],questions=[],idx=0,subjectNow="";
 const $=id=>document.getElementById(id);
