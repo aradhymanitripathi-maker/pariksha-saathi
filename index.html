@@ -443,7 +443,7 @@ $("register").onclick=async()=>{
   try{
     await fb.signInWithEmailAndPassword(auth,emailFor(n),p);
   }catch(e){
-    msg("लॉगिन नहीं हुआ। नाम और पासवर्ड जाँचें।");
+    msg("लॉगिन समस्या: "+e.code);
   }
 };
 
