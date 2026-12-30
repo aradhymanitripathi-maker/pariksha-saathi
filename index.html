@@ -217,11 +217,39 @@ async function initFirebase(){
  fb.onAuthStateChanged(auth,async user=>{if(user){current=user;const snap=await fb.getDoc(fb.doc(db,"users",user.uid));const name=snap.exists()?snap.data().name:"विद्यार्थी";enter(name);loadLeaderboard()}else{current=null;show("auth")}});
 }
 function emailFor(name){return name.trim().toLowerCase().replace(/\s+/g,".")+"@pariksha-saathi.user"}
-$("register").onclick=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc,{name:n,totalScore:0,mockScore:0,createdAt:Date.now()});msg("अकाउंट बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};=async()=>{if(!configured)return msg("ऑनलाइन अकाउंट चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("regName").value.trim(),p=$("regPass").value;if(n.length<2||p.length<6)return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");try{const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);await fb.setDoc(fb.doc(db,"usename:n,totalScore:0,mockScore:0,createdAt:Date.now()}("अकाउंट
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             { बन गया।")}catch(e){msg("अकाउंट नहीं बन पाया: "+e.message)}};
-$("login").onclick=async()=>{if(!configured)return msg("ऑनलाइन लॉगिन चालू करने के लिए README में Firebase सेटअप पूरा करें।");const n=$("loginName").value.trim(),p=$("loginPass").value;if(!n||!p)return msg("नाम और पासवर्ड लिखें।");try{await fb.signInWithEmailAndPassword(auth,emailFor(n),p)}catch(e){msg("लॉगिन नहीं हुआ। नाम और पासवर्ड जाँचें।")}};
+$("register").onclick=async()=>{
+  if(!configured)return msg("Firebase सेटअप पूरा करें।");
+  const n=$("regName").value.trim();
+  const p=$("regPass").value;
+
+  if(n.length<2||p.length<6)
+    return msg("नाम लिखें और कम-से-कम 6 अक्षर का पासवर्ड बनाएँ।");
+
+  try{
+    const c=await fb.createUserWithEmailAndPassword(auth,emailFor(n),p);
+    await fb.setDoc(fb.doc(db,"users",c.user.uid),{
+      name:n,
+      totalScore:0,
+      mockScore:0,
+      createdAt:Date.now()
+    });
+    msg("अकाउंट बन गया।");
+  }catch(e){
+    msg("अकाउंट नहीं बन पाया: "+e.message);
+  }
+};
+  $("login").onclick=async()=>{
+  if(!configured)return msg("Firebase सेटअप पूरा करें।");
+  const n=$("loginName").value.trim();
+  const p=$("loginPass").value;
+  if(!n||!p)return msg("नाम और पासवर्ड लिखें।");
+  try{
+    await fb.signInWithEmailAndPassword(auth,emailFor(n),p);
+  }catch(e){
+    msg("लॉगिन नहीं हुआ। नाम और पासवर्ड जाँचें।");
+  }
+};
+
 function enter(name){
   $("welcome").textContent="नमस्ते, "+name;
   $("headUser").textContent=name;
