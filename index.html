@@ -435,6 +435,7 @@ $("register").onclick=async()=>{
     msg("अकाउंट नहीं बन पाया: "+e.message);
   }
 };
+  console.log("LOGIN BUTTON READY");
   $("login").onclick=async()=>{
   if(!configured)return msg("Firebase सेटअप पूरा करें।");
   const n=$("loginName").value.trim();
